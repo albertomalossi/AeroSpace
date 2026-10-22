@@ -44,3 +44,4 @@ Each commit on `alberto` either adds a fork feature or carries a fix from an ups
 | Extract the native focus decision on window destruction | upstream #2389 | | upstream merges it |
 | Natively focus the restored window when macOS moves focus to another workspace | upstream #2389 | | upstream merges it |
 | Keep hidden apps hidden when a closed window hands over focus | fork | | upstream fixes #2079 or equivalent |
+| layout: occlude corner-hidden windows to prevent off-workspace WindowServer compositing | upstream #2339 (first commit) | `cover-hide-corner` | upstream merges it |
