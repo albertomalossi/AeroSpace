@@ -40,3 +40,4 @@ Each commit on `alberto` either adds a fork feature or carries a fix from an ups
 | Commit subject | Source | Config key | Drop when |
 |---|---|---|---|
 | Add fork build, sync scripts and docs | fork | | never |
+| Skip empty MRU children when resolving workspace focus | upstream #2348 | | upstream merges it |
