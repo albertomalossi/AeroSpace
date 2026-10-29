@@ -66,3 +66,4 @@ Each commit on `alberto` either adds a fork feature or carries a fix from an ups
 | Split or swap the tile a dragged tiling window is dropped on | upstream #2279 (idea), fork | `enable-longer-side-split` | never |
 | Keep the focus when a window that is not focused closes | fork | | upstream fixes it |
 | Keep upstream placement for windows found at startup | fork | `enable-longer-side-split` | never |
+| Drop a native focus reading that went stale while the app answered | AeroSpace-Alpha 791f0b02 | | upstream fixes it |
