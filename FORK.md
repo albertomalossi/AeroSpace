@@ -55,3 +55,4 @@ Each commit on `alberto` either adds a fork feature or carries a fix from an ups
 | layout: occlude corner-hidden windows to prevent off-workspace WindowServer compositing | upstream #2339 (first commit) | `cover-hide-corner` | upstream merges it |
 | Park hidden windows at the screen edge behind the corner cover | fork | `cover-hide-corner` | never |
 | Keep the MRU order when restoring the closed windows cache | upstream #2392 | | upstream merges it |
+| Count only the window under the mouse down as dragged with the mouse | upstream #2393 | | upstream merges it |
