@@ -41,3 +41,4 @@ Each commit on `alberto` either adds a fork feature or carries a fix from an ups
 |---|---|---|---|
 | Add fork build, sync scripts and docs | fork | | never |
 | Skip empty MRU children when resolving workspace focus | upstream #2348 | | upstream merges it |
+| Extract the native focus decision on window destruction | upstream #2389 | | upstream merges it |
