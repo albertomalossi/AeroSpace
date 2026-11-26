@@ -68,3 +68,4 @@ Each commit on `alberto` either adds a fork feature or carries a fix from an ups
 | Keep upstream placement for windows found at startup | fork | `enable-longer-side-split` | never |
 | Drop a native focus reading that went stale while the app answered | AeroSpace-Alpha 791f0b02 | | upstream fixes it |
 | movedObs, cleanup: extract onWindowMoved | upstream #2410 | | upstream merges it |
+| movedObs: don't refresh on AXMoved of windows hidden in corner | upstream #2410 | | upstream merges it |
