@@ -129,6 +129,13 @@ extension AxUiElementMock {
             if identifier == "com.mitchellh.ghostty.quickTerminal" { return .succ(false) }
         }
 
+        // Finder file operation progress window ("Copy", "Emptying the Trash").
+        // Finder shows all running operations in the same window
+        if id == .finder {
+            guard case .succ(let identifier) = getIndividual(Ax.identifierAttr).asResOrTimeout else { return .timeout }
+            if identifier == "Progress" { return .succ(false) }
+        }
+
         lazy var fullscreenButton = getIndividual(Ax.fullscreenButtonAttr)
 
         if id == .xcode {
