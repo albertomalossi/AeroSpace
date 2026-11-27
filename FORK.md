@@ -59,3 +59,4 @@ Each commit on `alberto` either adds a fork feature or carries a fix from an ups
 | MenuBarLabel: render the label into a bitmap context | upstream #2411 | | upstream merges it |
 | updateTrayText: don't publish unchanged values | upstream #2411 | | upstream merges it |
 | Treat Finder progress window as a popup, similar to Quick Look panel | upstream #2418 | | upstream merges it |
+| Treat Finder modal alerts as popups | upstream #2418 | | upstream merges it |
