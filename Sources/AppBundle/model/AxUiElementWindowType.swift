@@ -143,6 +143,17 @@ extension AxUiElementMock {
             if identifier == "Progress" { return .res(false) }
         }
 
+        // Finder modal alerts ("Are you sure you want to permanently erase the items in the Trash?").
+        // Finder creates the alert window offscreen with the normal window level and raises it only
+        // when it shows the alert, so the window level check above may see the normal level
+        if id == .finder {
+            guard case .res(let subrole) = getIndividual(Ax.subroleAttr) else { return .timeout }
+            if subrole == kAXDialogSubrole {
+                guard case .res(let isModal) = getIndividual(Ax.modalAttr) else { return .timeout }
+                if isModal == true { return .res(false) }
+            }
+        }
+
         lazy var fullscreenButton = getIndividual(Ax.fullscreenButtonAttr)
 
         if id == .xcode {
