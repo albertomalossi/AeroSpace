@@ -100,7 +100,7 @@ final class MacWindow: Window {
         {
             switch parent.cases {
                 case .tilingContainer, .floatingWindowsContainer, .macosHiddenAppsWindowsContainer, .macosFullscreenWindowsContainer:
-                    let deadWindowFocus = deadWindowWorkspace.toLiveFocus()
+                    let deadWindowFocus = deadWindowWorkspace.focusAfterWindowDestruction(app: app, wasFloating: parent is FloatingWindowsContainer)
                     _ = setFocus(to: deadWindowFocus)
                     if mustNativeFocusAfterWindowDestruction(
                         focusedAppPid: focus.windowOrNil?.app.pid,

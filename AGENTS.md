@@ -16,7 +16,7 @@ This is a personal fork of AeroSpace. `FORK.md` describes the branches, the buil
 
 - The build scripts need swiftly and Homebrew's bash on `PATH`: run `source ~/.swiftly/env.sh` and put `/opt/homebrew/bin` first.
 - Downloads by swiftly and by `script/install-dep.sh` (xcodegen, swiftlint, swiftformat, periphery) may fail inside a network sandbox.
-- Upstream code is indented with 4 spaces. New fork files use tabs.
+- Swift files, new ones included, use upstream's SwiftFormat style with 4-space indentation; `lint.sh` rewrites them. Other new fork files, such as the scripts in `fork/`, use tabs.
 
 ## Testing
 
