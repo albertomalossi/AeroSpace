@@ -23,11 +23,15 @@ extension Window {
 }
 
 extension Workspace {
-    /// The focus to restore on this workspace after a window of `app` closes. A closed floating window, such as a
-    /// tool panel, hands the focus to the most recent window of its own app, so that closing a panel returns to the
-    /// document it belongs to.
+    /// The focus to restore on this workspace after `deadWindow` closes. When another window of the workspace has
+    /// the focus, it keeps it. A closed floating window, such as a tool panel, hands the focus to the most recent
+    /// window of its own app, so that closing a panel returns to the document it belongs to.
     @MainActor
-    func focusAfterWindowDestruction(app: any AbstractApp, wasFloating: Bool) -> LiveFocus {
+    func focusAfterWindowDestruction(of deadWindow: Window, wasFloating: Bool) -> LiveFocus {
+        if let focused = globalFocus.windowOrNil, focused != deadWindow, focused.nodeWorkspace == self, !focused.isWindowOfHiddenMacosApp {
+            return LiveFocus(windowOrNil: focused, workspace: self)
+        }
+        let app = deadWindow.app
         if wasFloating, let window = mostRecentFocusableWindowRecursive(where: { $0.app.pid == app.pid }) {
             return LiveFocus(windowOrNil: window, workspace: self)
         }

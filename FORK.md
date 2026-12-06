@@ -64,3 +64,4 @@ Each commit on `alberto` either adds a fork feature or carries a fix from an ups
 | Split the most recent tile along its longer side for new tiling windows | fork | `enable-longer-side-split` | never |
 | Split the most recent tile of the destination for windows moved to another workspace | fork | `enable-longer-side-split` | never |
 | Split or swap the tile a dragged tiling window is dropped on | upstream #2279 (idea), fork | `enable-longer-side-split` | never |
+| Keep the focus when a window that is not focused closes | fork | | upstream fixes it |
