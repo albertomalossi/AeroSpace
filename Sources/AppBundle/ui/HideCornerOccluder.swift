@@ -18,7 +18,7 @@ final class HideCornerOccluder {
         monitorToOptimalHideCorner: [Point: OptimalHideCorner],
         monitorsWithHiddenWindows: Set<Point>,
     ) {
-        if isUnitTest || serverArgs.isReadOnly || !TrayMenuModel.shared.isEnabled {
+        if isUnitTest || serverArgs.isReadOnly || !TrayMenuModel.shared.isEnabled || !config.coverHideCorner {
             hideAll()
             return
         }
@@ -71,21 +71,22 @@ final class HideCornerOccluder {
     // the hide corner fully occludes the clamped sliver while remaining
     // visually imperceptible and click-through.
     private static let occluderWidth: CGFloat = 2
-    private static let occluderHeightAboveVisibleBottom: CGFloat = 64
+    private static let occluderHeightAboveVisibleBottom: CGFloat = 128
 
     static func occluderAppKitFrame(
         for monitor: MonitorInfo,
         corner: OptimalHideCorner,
         mainMonitorHeight: CGFloat,
     ) -> NSRect {
+        let parking = monitor.hideCornerParkingRect
         let x: CGFloat = switch corner {
             case .bottomLeftCorner:
-                monitor.visibleRect.minX
+                parking.minX
             case .bottomRightCorner:
-                max(monitor.visibleRect.minX, monitor.visibleRect.maxX - occluderWidth)
+                max(parking.minX, parking.maxX - occluderWidth)
         }
-        let topY = max(monitor.visibleRect.minY, monitor.visibleRect.maxY - occluderHeightAboveVisibleBottom)
-        let bottomY = max(monitor.visibleRect.maxY, monitor.rect.maxY)
+        let topY = max(parking.minY, parking.maxY - occluderHeightAboveVisibleBottom)
+        let bottomY = max(parking.maxY, monitor.rect.maxY)
         let height = max(1, bottomY - topY)
         let appKitY = mainMonitorHeight - bottomY
         return NSRect(x: x, y: appKitY, width: occluderWidth, height: height)
