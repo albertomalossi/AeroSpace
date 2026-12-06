@@ -74,3 +74,4 @@ Each commit on `alberto` either adds a fork feature or carries a fix from an ups
 | Drop the sponsor menu item and use tabular digits in the menu bar | fork | | never |
 | Lay out the windows again after a window opens | fork | `relayout-after-window-opens` | upstream fixes it |
 | Run the window rules again for open windows on config reload | fork | `rerun-window-rules-on-reload` | never |
+| Drop "No stability guarantees" from the experimental UI settings menu | fork | | never |
