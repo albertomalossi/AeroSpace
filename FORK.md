@@ -1,0 +1,42 @@
+# AeroSpace, personal fork
+
+A personal build of [AeroSpace](https://github.com/nikitabobko/AeroSpace) kept on top of upstream `main`. Upstream's [guide](https://nikitabobko.github.io/AeroSpace/guide) applies to everything not listed here.
+
+## Branches
+
+- `main` mirrors `nikitabobko/AeroSpace` `main` and carries no changes of its own.
+- `alberto` is `main` plus the commits listed under [Patches](#patches). It is rebased onto upstream rather than merged, so the fork's changes always sit on top.
+
+## Requirements
+
+- Xcode, with the version upstream's `versions.sh` expects
+- [swiftly](https://github.com/swiftlang/swiftly) and Homebrew's `bash` (version 5 or later): `brew install swiftly bash`, then `swiftly init` and `swiftly install` in this folder
+- A codesigning identity. `fork/build.sh` uses the first "Apple Development" identity in your keychain, or the identity named in `AEROSPACE_CODESIGN_IDENTITY`
+
+## Build and install
+
+```sh
+fork/build.sh            # signed app and CLI in .release
+fork/build.sh --install  # also replaces /Applications/AeroSpace.app and /opt/homebrew/bin/aerospace
+```
+
+`--install` quits AeroSpace, copies the new build into place and starts it again. Uninstall the Homebrew cask first (`brew uninstall --cask aerospace`); the config in `~/.config/aerospace` is not touched. The app keeps upstream's bundle identifier, so existing configs and scripts that call `/opt/homebrew/bin/aerospace` keep working.
+
+macOS ties the Accessibility permission to the app's signature. The first time the signed build replaces another build, remove the old AeroSpace entry in System Settings › Privacy & Security › Accessibility and allow the new one. Later builds signed with the same identity keep the permission.
+
+## Syncing with upstream
+
+```sh
+fork/sync.sh         # move main to upstream, rebase alberto, run ./test.sh
+fork/sync.sh --push  # also push main and alberto to origin
+```
+
+The script stops on a rebase conflict. Git's `rerere` is enabled in this clone, so a conflict resolved once is resolved the same way on later rebases.
+
+## Patches
+
+Each commit on `alberto` either adds a fork feature or carries a fix from an upstream pull request. Upstream fixes are dropped once upstream merges them or an equivalent.
+
+| Commit subject | Source | Config key | Drop when |
+|---|---|---|---|
+| Add fork build, sync scripts and docs | fork | | never |
