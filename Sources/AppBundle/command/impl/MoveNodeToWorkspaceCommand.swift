@@ -37,6 +37,12 @@ func moveWindowToWorkspace(_ window: Window, _ targetWorkspace: Workspace, _ io:
                 .succ(io.err("Window '\(window.windowId)' already belongs to workspace '\(targetWorkspace.name)'. Tip: use --fail-if-noop to exit with non-zero code"))
         }
     }
+    if config.enableLongerSideSplit && !window.isFloating {
+        window.unbindFromParent()
+        let binding = targetWorkspace.prepareLongerSideSplit()
+        window.bind(to: binding.parent, adaptiveWeight: binding.adaptiveWeight, index: binding.index)
+        return .from(bool: focusFollowsWindow ? window.focusWindow() : true)
+    }
     let targetContainer: NonLeafTreeNodeObject = window.isFloating
         ? targetWorkspace.floatingWindowsContainer
         : targetWorkspace.rootTilingContainer
