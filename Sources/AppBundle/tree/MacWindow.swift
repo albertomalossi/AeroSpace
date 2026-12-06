@@ -247,7 +247,9 @@ private func unbindAndGetBindingDataForNewWindow(_ windowId: OpaqueWindowId, _ m
 @MainActor
 private func unbindAndGetBindingDataForNewTilingWindow(_ workspace: Workspace, window: Window?) -> BindingData {
     window?.unbindFromParent() // It's important to unbind to get correct data from below
-    if config.enableLongerSideSplit { return workspace.prepareLongerSideSplit() }
+    // Windows found at startup keep the upstream insertion. The tree is rebuilt from scratch then, and the windows are
+    // registered in no particular order
+    if config.enableLongerSideSplit && !isStartup { return workspace.prepareLongerSideSplit() }
     if let (tilingParent, index) = workspace.mostRecentWindowRecursive?.nearestAliveTilingParent() {
         return BindingData(parent: tilingParent, adaptiveWeight: WEIGHT_AUTO, index: index + 1)
     } else {
