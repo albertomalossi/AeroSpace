@@ -38,6 +38,7 @@ import Foundation
         )
         try await runLightSession(.startup, .forceRun) {
             smartLayoutAtStartup()
+            restoreFocusedWorkspaceAfterRestart()
             _ = await config.afterStartupCommand.run(.defaultEnv, .emptyStdin)
         }
     }

@@ -28,9 +28,9 @@ final class MacWindow: Window {
         let data = try await unbindAndGetBindingDataForNewWindow(
             windowId,
             macApp,
-            isStartup
+            workspaceBeforeRestart(windowId, macApp) ?? (isStartup
                 ? (rect?.center.monitorApproximation ?? mainMonitorInfo).visibleWorkspace
-                : globalFocus.workspace,
+                : globalFocus.workspace),
             window: nil,
             .cancellable,
         )
