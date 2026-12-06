@@ -32,6 +32,7 @@ The fork adds these keys to `aerospace.toml`. All of them default to `false`, wh
 |---|---|
 | `cover-hide-corner` | Windows of hidden workspaces are parked at the very edge of the screen, and a strip 2 points wide and 128 tall covers the part macOS keeps on screen, so nothing shows in the corner. Covered windows also count as occluded, so apps stop rendering them. |
 | `enable-longer-side-split` | A tiling window that enters a workspace takes half of the most recent tile, split along the tile's longer side, instead of becoming one more column or row. This covers new windows, windows sent with `move-node-to-workspace` or `move-node-to-monitor` (on a hidden workspace too), `layout tiling`, unminimized windows, windows of unhidden apps and windows leaving macOS fullscreen. When either window of a split closes, the other one gets the whole tile back. The focused tile is split; if a floating window is focused, the most recent tile. Windows found when AeroSpace starts are placed as upstream places them. A tiling window dragged with the mouse stays in place in the tree until it's dropped. Dropped within 30% of a side of another tile, it splits that tile and takes the half on that side; dropped in the center, the two windows swap. Accordion containers still get a plain sibling. `enable-normalization-opposite-orientation-for-nested-containers` is ignored while this is on. |
+| `relayout-after-window-opens` | AeroSpace lays out the windows again half a second after a window opens. Some apps animate a new window open and end the animation at their own size after AeroSpace has placed the window, without telling AeroSpace. Finder does this for a folder or disk opened from the desktop, and without this key the window keeps Finder's size until something else makes AeroSpace lay out again, such as moving the window. |
 
 ## Syncing with upstream
 
@@ -70,3 +71,4 @@ Each commit on `alberto` either adds a fork feature or carries a fix from an ups
 | movedObs, cleanup: extract onWindowMoved | upstream #2410 | | upstream merges it |
 | movedObs: don't refresh on AXMoved of windows hidden in corner | upstream #2410 | | upstream merges it |
 | Drop the sponsor menu item and use tabular digits in the menu bar | fork | | never |
+| Lay out the windows again after a window opens | fork | `relayout-after-window-opens` | upstream fixes it |
