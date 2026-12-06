@@ -17,20 +17,9 @@ extension Workspace {
         guard let target, let (parent, index) = target.nearestAliveTilingParent() else {
             return BindingData(parent: rootTilingContainer, adaptiveWeight: WEIGHT_AUTO, index: INDEX_BIND_LAST)
         }
-        let tile = parent.children[index]
-        let orientation = tile.computedLayoutRect?.longerSide ?? parent.orientation.opposite
-        if parent.layout == .accordion {
-            return BindingData(parent: parent, adaptiveWeight: WEIGHT_AUTO, index: index + 1)
-        }
-        if parent.isRootContainer && parent.inhabitedChildren.count == 1 {
-            // A container with a single tile has no visible orientation, so it's safe to change it
-            parent.changeOrientation(orientation)
-            return BindingData(parent: parent, adaptiveWeight: WEIGHT_AUTO, index: index + 1)
-        }
-        let binding = tile.unbindFromParent()
-        let container = TilingContainer(parent: parent, adaptiveWeight: binding.adaptiveWeight, orientation, .tiles, index: binding.index)
-        tile.bind(to: container, adaptiveWeight: WEIGHT_AUTO, index: 0)
-        return BindingData(parent: container, adaptiveWeight: WEIGHT_AUTO, index: 1)
+        let orientation = parent.children[index].computedLayoutRect?.longerSide ?? parent.orientation.opposite
+        return target.prepareSplit(orientation, insertBefore: false)
+            ?? BindingData(parent: rootTilingContainer, adaptiveWeight: WEIGHT_AUTO, index: INDEX_BIND_LAST)
     }
 
     /// The focused tile. Otherwise the most recent tile: binding a window also makes it the most recent one, so the
@@ -45,6 +34,29 @@ extension Workspace {
             return window
         }
         return rootTilingContainer.mostRecentFocusableWindowRecursive(where: { $0.lifeStatus.isInhabited })
+    }
+}
+
+extension Window {
+    /// Splits the tile of this window in two halves along `orientation`, and returns the binding of the other half.
+    /// `insertBefore` puts the other half left of or above the tile. `nil` if the window isn't a tile.
+    /// The window to bind must be unbound before calling this function. See Workspace.prepareLongerSideSplit
+    @MainActor
+    func prepareSplit(_ orientation: Orientation, insertBefore: Bool) -> BindingData? {
+        guard let (parent, index) = nearestAliveTilingParent() else { return nil }
+        let tile = parent.children[index]
+        if parent.layout == .accordion {
+            return BindingData(parent: parent, adaptiveWeight: WEIGHT_AUTO, index: insertBefore ? index : index + 1)
+        }
+        if parent.isRootContainer && parent.inhabitedChildren.count == 1 {
+            // A container with a single tile has no visible orientation, so it's safe to change it
+            parent.changeOrientation(orientation)
+            return BindingData(parent: parent, adaptiveWeight: WEIGHT_AUTO, index: insertBefore ? index : index + 1)
+        }
+        let binding = tile.unbindFromParent()
+        let container = TilingContainer(parent: parent, adaptiveWeight: binding.adaptiveWeight, orientation, .tiles, index: binding.index)
+        tile.bind(to: container, adaptiveWeight: WEIGHT_AUTO, index: 0)
+        return BindingData(parent: container, adaptiveWeight: WEIGHT_AUTO, index: insertBefore ? 0 : 1)
     }
 }
 

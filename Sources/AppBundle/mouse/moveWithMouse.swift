@@ -56,6 +56,10 @@ private func moveTilingWindow(_ window: Window) {
         guard isLeftMouseButtonDown else { return } // The mouse was released while runLightSession was awaiting. The drag is already finished
         currentlyManipulatedWithMouseWindowId = window.windowId
         window.lastAppliedLayoutPhysicalRect = nil
+        if config.enableLongerSideSplit { // The tree changes once the window is dropped. See dropWithMouse.swift
+            draggedTilingWindowId = window.windowId
+            return
+        }
         let mouseLocation = mouseLocation
         let targetWorkspace = mouseLocation.monitorApproximation.visibleWorkspace
         let swapTarget = mouseLocation
