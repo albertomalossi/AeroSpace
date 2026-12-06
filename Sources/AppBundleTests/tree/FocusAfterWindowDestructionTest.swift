@@ -28,8 +28,20 @@ struct FocusAfterWindowDestructionTest {
         TestWindow.new(id: 2, parent: workspace.macOsNativeHiddenAppsWindowsContainer)
         let panel = TestWindow.new(id: 3, parent: workspace.floatingWindowsContainer)
 
+        assertTrue(panel.focusWindow())
         panel.unbindFromParent()
-        let focus = workspace.focusAfterWindowDestruction(app: TestApp.shared, wasFloating: true)
+        let focus = workspace.focusAfterWindowDestruction(of: panel, wasFloating: true)
+        assertEquals(focus.windowOrNil?.windowId, 1)
+    }
+
+    @Test func testClosedBackgroundWindow_keepsTheFocus() {
+        let workspace = Workspace.get(byName: name)
+        let focused = TestWindow.new(id: 1, parent: workspace.rootTilingContainer)
+        assertTrue(focused.focusWindow())
+        let background = TestWindow.new(id: 2, parent: workspace.rootTilingContainer) // Most recent, not focused
+
+        background.unbindFromParent()
+        let focus = workspace.focusAfterWindowDestruction(of: background, wasFloating: false)
         assertEquals(focus.windowOrNil?.windowId, 1)
     }
 }
