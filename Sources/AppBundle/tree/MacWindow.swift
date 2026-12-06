@@ -45,6 +45,7 @@ final class MacWindow: Window {
         if try await !restoreClosedWindowsCacheIfNeeded(newlyDetectedWindow: window) {
             await runOnWindowDetected(ifConventional: window)
         }
+        scheduleRelayoutAfterWindowOpens()
         return window
     }
 

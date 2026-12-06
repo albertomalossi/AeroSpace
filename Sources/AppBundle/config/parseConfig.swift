@@ -148,6 +148,7 @@ private let configParser: [String: any ParserProtocol<Config>] = [
     "automatically-unhide-macos-hidden-apps": Parser(\.automaticallyUnhideMacosHiddenApps, parseBool),
     "cover-hide-corner": Parser(\.coverHideCorner, parseBool),
     "enable-longer-side-split": Parser(\.enableLongerSideSplit, parseBool),
+    "relayout-after-window-opens": Parser(\.relayoutAfterWindowOpens, parseBool),
     "accordion-padding": Parser(\.accordionPadding, parseInt),
     persistentWorkspacesKey: Parser(\.persistentWorkspaces, parsePersistentWorkspaces),
     "exec-on-workspace-change": Parser(\.execOnWorkspaceChange, parseArrayOfStrings),
