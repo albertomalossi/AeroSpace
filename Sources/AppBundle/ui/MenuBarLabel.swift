@@ -81,7 +81,7 @@ struct MenuBarLabel: View {
 
     private func getText(for design: Font.Design) -> some View {
         Text(viewModel.trayText)
-            .font(.system(.largeTitle, design: design))
+            .font(.system(.largeTitle, design: design).monospacedDigit())
             .foregroundStyle(finalColor)
     }
 
