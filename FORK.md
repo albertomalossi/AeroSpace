@@ -24,6 +24,14 @@ fork/build.sh --install  # also replaces /Applications/AeroSpace.app and /opt/ho
 
 macOS ties the Accessibility permission to the app's signature. The first time the signed build replaces another build, remove the old AeroSpace entry in System Settings › Privacy & Security › Accessibility and allow the new one. Later builds signed with the same identity keep the permission.
 
+## Settings
+
+The fork adds these keys to `aerospace.toml`. All of them default to `false`, which keeps upstream's behavior. Upstream AeroSpace rejects them, so remove them before going back to a stock build.
+
+| Key | Effect when `true` |
+|---|---|
+| `cover-hide-corner` | Windows of hidden workspaces are parked at the very edge of the screen, and a strip 2 points wide and 128 tall covers the part macOS keeps on screen, so nothing shows in the corner. Covered windows also count as occluded, so apps stop rendering them. |
+
 ## Syncing with upstream
 
 ```sh
@@ -45,3 +53,4 @@ Each commit on `alberto` either adds a fork feature or carries a fix from an ups
 | Natively focus the restored window when macOS moves focus to another workspace | upstream #2389 | | upstream merges it |
 | Keep hidden apps hidden when a closed window hands over focus | fork | | upstream fixes #2079 or equivalent |
 | layout: occlude corner-hidden windows to prevent off-workspace WindowServer compositing | upstream #2339 (first commit) | `cover-hide-corner` | upstream merges it |
+| Park hidden windows at the screen edge behind the corner cover | fork | `cover-hide-corner` | never |
