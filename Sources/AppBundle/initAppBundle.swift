@@ -41,6 +41,7 @@ var experimentalNativeTabs: Bool { unsafe _experimentalNativeTabs == true }
         )
         try await runLightSession(.startup, .forceRun) {
             smartLayoutAtStartup()
+            restoreFocusedWorkspaceAfterRestart()
             _ = await config.afterStartupCommand.run(.defaultEnv, .emptyStdin)
         }
     }
