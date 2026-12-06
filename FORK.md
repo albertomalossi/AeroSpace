@@ -31,6 +31,7 @@ The fork adds these keys to `aerospace.toml`. All of them default to `false`, wh
 | Key | Effect when `true` |
 |---|---|
 | `cover-hide-corner` | Windows of hidden workspaces are parked at the very edge of the screen, and a strip 2 points wide and 128 tall covers the part macOS keeps on screen, so nothing shows in the corner. Covered windows also count as occluded, so apps stop rendering them. |
+| `enable-longer-side-split` | A tiling window that enters a workspace takes half of the most recent tile, split along the tile's longer side, instead of becoming one more column or row. This covers new windows, `layout tiling`, unminimized windows, windows of unhidden apps and windows leaving macOS fullscreen. When either window of a split closes, the other one gets the whole tile back. If a floating window is focused, the most recent tile is split. Accordion containers still get a plain sibling. `enable-normalization-opposite-orientation-for-nested-containers` is ignored while this is on. |
 
 ## Syncing with upstream
 
@@ -60,3 +61,4 @@ Each commit on `alberto` either adds a fork feature or carries a fix from an ups
 | updateTrayText: don't publish unchanged values | upstream #2411 | | upstream merges it |
 | Treat Finder progress window as a popup, similar to Quick Look panel | upstream #2418 | | upstream merges it |
 | Treat Finder modal alerts as popups | upstream #2418 | | upstream merges it |
+| Split the most recent tile along its longer side for new tiling windows | fork | `enable-longer-side-split` | never |

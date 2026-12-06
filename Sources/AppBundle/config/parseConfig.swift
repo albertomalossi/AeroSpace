@@ -147,6 +147,7 @@ private let configParser: [String: any ParserProtocol<Config>] = [
     "auto-reload-config": Parser(\.autoReloadConfig, parseBool),
     "automatically-unhide-macos-hidden-apps": Parser(\.automaticallyUnhideMacosHiddenApps, parseBool),
     "cover-hide-corner": Parser(\.coverHideCorner, parseBool),
+    "enable-longer-side-split": Parser(\.enableLongerSideSplit, parseBool),
     "accordion-padding": Parser(\.accordionPadding, parseInt),
     persistentWorkspacesKey: Parser(\.persistentWorkspaces, parsePersistentWorkspaces),
     "exec-on-workspace-change": Parser(\.execOnWorkspaceChange, parseArrayOfStrings),
@@ -314,6 +315,13 @@ struct ParseConfigResult {
             "Please consider migrating to 'config-version = \(ConfigVersion.max)'. " +
             "See https://nikitabobko.github.io/AeroSpace/guide#config-version for the migration guide."
         c.warnings.append(.init(.emptyRoot, msg))
+    }
+    if config.enableLongerSideSplit && config.enableNormalizationOppositeOrientationForNestedContainers {
+        c.warnings.append(.init(
+            .rootKey("enable-normalization-opposite-orientation-for-nested-containers"),
+            "Ignored while enable-longer-side-split is true, because the split chooses the orientation of every container. " +
+                "Set it to false to silence this warning.",
+        ))
     }
     if let running = unsafe _experimentalNativeTabs, running != config.experimentalNativeTabs {
         c.warnings.append(.init(.rootKey("experimental-native-tabs"), "Restart AeroSpace to change it from \(running) to \(config.experimentalNativeTabs)"))
