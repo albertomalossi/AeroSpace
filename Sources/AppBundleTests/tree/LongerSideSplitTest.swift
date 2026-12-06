@@ -105,6 +105,31 @@ struct LongerSideSplitTest {
         assertEquals(workspace.rootTilingContainer.layoutDescription, .h_tiles([.window(1), .v_tiles([.window(2), .window(3)])]))
     }
 
+    @Test func testWindowMovedToAHiddenWorkspaceSplitsItsMostRecentTile() async {
+        let source = Workspace.get(byName: name)
+        let destination = Workspace.get(byName: "hidden")
+        open(1, destination)
+        open(2, destination)
+        open(10, source)
+        let moved = open(11, source)
+        assertTrue(moved.focusWindow())
+        assertTrue(!destination.isVisible)
+
+        await parseCommand("move-node-to-workspace hidden").cmdOrDie.run(.defaultEnv, .emptyStdin)
+        assertEquals(destination.rootTilingContainer.layoutDescription, .h_tiles([.window(1), .v_tiles([.window(2), .window(11)])]))
+        assertEquals(source.rootTilingContainer.layoutDescription, .h_tiles([.window(10)]))
+    }
+
+    @Test func testWindowMovedToAnEmptyWorkspace() async {
+        let source = Workspace.get(byName: name)
+        open(10, source)
+        let moved = open(11, source)
+        assertTrue(moved.focusWindow())
+
+        await parseCommand("move-node-to-workspace empty").cmdOrDie.run(.defaultEnv, .emptyStdin)
+        assertEquals(Workspace.get(byName: "empty").rootTilingContainer.layoutDescription, .h_tiles([.window(11)]))
+    }
+
     @Test func testComputedLayoutRect() {
         let workspace = Workspace.get(byName: name)
         open(1, workspace)
