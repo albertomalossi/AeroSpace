@@ -130,6 +130,39 @@ struct LongerSideSplitTest {
         assertEquals(Workspace.get(byName: "empty").rootTilingContainer.layoutDescription, .h_tiles([.window(11)]))
     }
 
+    @Test func testDropNearTheBottomOfATileSplitsIt() {
+        let workspace = Workspace.get(byName: name)
+        let window1 = open(1, workspace)
+        open(2, workspace)
+        let window3 = open(3, workspace) // 960,540 960x540
+
+        dropTilingWindow(window1, onto: window3, at: Point(x: 1440, y: 1060))
+        assertEquals(
+            workspace.rootTilingContainer.layoutDescription,
+            .h_tiles([.v_tiles([.window(2), .v_tiles([.window(3), .window(1)])])]),
+        )
+    }
+
+    @Test func testDropNearTheLeftOfATileSplitsIt() {
+        let workspace = Workspace.get(byName: name)
+        open(1, workspace)
+        let window2 = open(2, workspace)
+        let window3 = open(3, workspace) // 960,540 960x540
+
+        dropTilingWindow(window2, onto: window3, at: Point(x: 980, y: 810))
+        assertEquals(workspace.rootTilingContainer.layoutDescription, .h_tiles([.window(1), .v_tiles([.h_tiles([.window(2), .window(3)])])]))
+    }
+
+    @Test func testDropInTheCenterOfATileSwaps() {
+        let workspace = Workspace.get(byName: name)
+        let window1 = open(1, workspace)
+        open(2, workspace)
+        let window3 = open(3, workspace)
+
+        dropTilingWindow(window1, onto: window3, at: Point(x: 1440, y: 810))
+        assertEquals(workspace.rootTilingContainer.layoutDescription, .h_tiles([.window(3), .v_tiles([.window(2), .window(1)])]))
+    }
+
     @Test func testComputedLayoutRect() {
         let workspace = Workspace.get(byName: name)
         open(1, workspace)

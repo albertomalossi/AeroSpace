@@ -30,6 +30,7 @@ func resizedObs(_: AXObserver, ax: AXUIElement, notif: CFString, _: UnsafeMutabl
 @MainActor
 func resetManipulatedWithMouseIfPossible() async throws {
     if currentlyManipulatedWithMouseWindowId != nil {
+        dropDraggedTilingWindowIfNeeded()
         currentlyManipulatedWithMouseWindowId = nil
         for workspace in Workspace.all {
             workspace.resetResizeWeightBeforeResizeRecursive()
@@ -52,6 +53,7 @@ private func resizeWithMouse(_ window: Window) async throws { // todo cover with
             guard let rect = try await window.getAxRect(.cancellable) else { return }
             noAwait {
                 guard isLeftMouseButtonDown else { return } // The mouse was released while we were awaiting. The drag is already finished
+                isMouseManipulationResize = true
                 guard let lastAppliedLayoutRect = window.lastAppliedLayoutPhysicalRect else { return }
                 let (lParent, lOwnIndex, _) = window.closestParent(hasInhabitedChildrenInDirection: .left, withLayout: .tiles) ?? (nil, nil, nil)
                 let (dParent, dOwnIndex, _) = window.closestParent(hasInhabitedChildrenInDirection: .down, withLayout: .tiles) ?? (nil, nil, nil)
