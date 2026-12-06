@@ -48,6 +48,7 @@ struct Config: Withable {
     var coverHideCorner: Bool = false
     var enableLongerSideSplit: Bool = false
     var relayoutAfterWindowOpens: Bool = false
+    var rerunWindowRulesOnReload: Bool = false
     var accordionPadding: Int = 30
     var enableNormalizationOppositeOrientationForNestedContainers: Bool = true
     var persistentWorkspaces: OrderedSet<String> = []
