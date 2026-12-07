@@ -35,7 +35,9 @@ struct DebugWindowsCommand: Command {
             guard let window = Window.get(byId: windowId) else {
                 return .fail(io.err("Can't find window with the specified window-id: \(windowId)"))
             }
-            let nativeWindowId = window.macAppUnsafe.nativeWindowId(of: window.windowId).orDie()
+            guard let nativeWindowId = window.macAppUnsafe.nativeWindowId(of: window.windowId) else {
+                return .fail(io.err("Can't find window with the specified window-id: \(windowId)"))
+            }
             guard let a = try? await dumpWindowDebugInfo(window, nativeWindowId, .nonCancellable) else { return .fail(io.err(bugPrompt())) }
             io.out(a + "\n")
             io.out(disclaimer)
@@ -138,7 +140,7 @@ func debugWindowsIfRecording(_ window: Window, _ cm: CancellationMode) async thr
         debugWindowsState = .recordingAborted
         debugWindowsLog = [:]
     }
-    let nativeWindowId = window.macAppUnsafe.nativeWindowId(of: window.windowId).orDie()
+    guard let nativeWindowId = window.macAppUnsafe.nativeWindowId(of: window.windowId) else { return }
     let combinedId = CombinedWindowId(opaque: window.windowId, native: nativeWindowId)
     if debugWindowsLog.keys.contains(combinedId) {
         return

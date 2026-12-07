@@ -80,3 +80,4 @@ Each commit on `alberto` either adds a fork feature or carries a fix from an ups
 | Keep open windows on their workspace when the window rules run again on reload | fork | `rerun-window-rules-on-reload` | never |
 | Restore the workspaces of open windows after AeroSpace restarts | fork | `restore-workspaces-after-restart` | never |
 | Follow changes of the usable screen area, such as the Dock appearing | fork | `follow-usable-screen-area` | upstream fixes it |
+| Fail debug-windows instead of crashing when a window has no native window id | fork | | upstream fixes it |
