@@ -4,7 +4,7 @@ import Common
 @MainActor private var pointToMonitor: [Point: Monitor] = [:]
 
 final class Monitor: TreeNode, NonLeafTreeNodeObject {
-    fileprivate var _info: MonitorInfo
+    var _info: MonitorInfo
     var info: MonitorInfo { _info }
 
     @MainActor fileprivate init(_ info: MonitorInfo) {
