@@ -25,6 +25,16 @@ struct HideCornerParkingTest {
         )
         assertEquals(frame, NSRect(x: 1918, y: 0, width: 2, height: 128))
     }
+
+    @Test func testIgnoresTheDockSideByDefault() {
+        assertEquals(dockOnTheRightMonitor.hideCornerDockPenalty(.bottomRightCorner), 0)
+    }
+
+    @Test func testAvoidsTheDockSideWithCover() {
+        config.coverHideCorner = true
+        assertEquals(dockOnTheRightMonitor.hideCornerDockPenalty(.bottomRightCorner), 1)
+        assertEquals(dockOnTheRightMonitor.hideCornerDockPenalty(.bottomLeftCorner), 0)
+    }
 }
 
 private struct TestMonitorInfo: MonitorInfo {
