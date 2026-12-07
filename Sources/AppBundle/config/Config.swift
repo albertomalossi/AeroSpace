@@ -50,6 +50,7 @@ struct Config: Withable {
     var relayoutAfterWindowOpens: Bool = false
     var rerunWindowRulesOnReload: Bool = false
     var restoreWorkspacesAfterRestart: Bool = false
+    var followUsableScreenArea: Bool = false
     var accordionPadding: Int = 30
     var enableNormalizationOppositeOrientationForNestedContainers: Bool = true
     var persistentWorkspaces: OrderedSet<String> = []
