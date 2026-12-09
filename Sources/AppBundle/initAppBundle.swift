@@ -38,7 +38,8 @@ import Foundation
             layoutWorkspaces: false,
         )
         try await runLightSession(.startup, .forceRun) {
-            smartLayoutAtStartup()
+            // Restored workspaces keep the layout from the config instead of becoming an accordion for more than 3 windows
+            if !config.restoreWorkspacesAfterRestart { smartLayoutAtStartup() }
             restoreFocusedWorkspaceAfterRestart()
             _ = await config.afterStartupCommand.run(.defaultEnv, .emptyStdin)
         }
