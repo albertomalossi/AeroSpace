@@ -23,7 +23,7 @@ enum AxPermissionStatus: Equatable {
 }
 
 @MainActor func updateTrayText() {
-    let sortedMonitors = globalSortedMonitorInfos
+    let sortedMonitors = monitorsShownInMenuBar(globalSortedMonitorInfos)
     let focus = globalFocus
     let trayText = (activeMode?.takeIf { $0 != mainModeId }?.first.map { "(\($0.uppercased())) " } ?? "") +
         sortedMonitors
