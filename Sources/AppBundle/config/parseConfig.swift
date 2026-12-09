@@ -152,6 +152,7 @@ private let configParser: [String: any ParserProtocol<Config>] = [
     "rerun-window-rules-on-reload": Parser(\.rerunWindowRulesOnReload, parseBool),
     "restore-workspaces-after-restart": Parser(\.restoreWorkspacesAfterRestart, parseBool),
     "follow-usable-screen-area": Parser(\.followUsableScreenArea, parseBool),
+    "keep-hidden-window-layout": Parser(\.keepHiddenWindowLayout, parseBool),
     "accordion-padding": Parser(\.accordionPadding, parseInt),
     persistentWorkspacesKey: Parser(\.persistentWorkspaces, parsePersistentWorkspaces),
     "exec-on-workspace-change": Parser(\.execOnWorkspaceChange, parseArrayOfStrings),

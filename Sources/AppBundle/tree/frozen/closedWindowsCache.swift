@@ -27,6 +27,7 @@ struct FrozenWorkspace: Sendable {
     let floatingWindows: [FrozenWindow]
     let macosUnconventionalWindows: [FrozenWindow]
     let mostRecentWindowId: OpaqueWindowId?
+    let unconventionalWindowStates: [OpaqueWindowId: FrozenUnconventionalWindowState]
 
     @MainActor init(_ workspace: Workspace) {
         name = workspace.name
@@ -36,6 +37,7 @@ struct FrozenWorkspace: Sendable {
         macosUnconventionalWindows =
             workspace.macOsNativeHiddenAppsWindowsContainer.children.map { FrozenWindow($0 as! Window) } +
             workspace.macOsNativeFullscreenWindowsContainer.children.map { FrozenWindow($0 as! Window) }
+        unconventionalWindowStates = frozenUnconventionalWindowStates(workspace)
     }
 }
 
@@ -72,7 +74,9 @@ struct FrozenWorkspace: Sendable {
                 MacWindow.get(byId: frozenWindow.id)?.bindAsFloatingWindow(to: workspace)
             }
             for frozenWindow in frozenWorkspace.macosUnconventionalWindows { // Will get fixed by normalizations
-                MacWindow.get(byId: frozenWindow.id)?.bindAsFloatingWindow(to: workspace)
+                if let window = MacWindow.get(byId: frozenWindow.id) {
+                    restoreUnconventionalWindow(window, frozenWorkspace.unconventionalWindowStates[frozenWindow.id], workspace: workspace)
+                }
             }
             let prevRoot = workspace.rootTilingContainer // Save prevRoot into a variable to avoid it being garbage collected earlier than needed
             let potentialOrphans = prevRoot.allLeafWindowsRecursive
