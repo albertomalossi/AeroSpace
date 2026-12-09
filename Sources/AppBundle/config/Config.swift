@@ -52,6 +52,7 @@ struct Config: Withable {
     var restoreWorkspacesAfterRestart: Bool = false
     var followUsableScreenArea: Bool = false
     var keepHiddenWindowLayout: Bool = false
+    var hideExtraMonitorsInMenuBar: Bool = true
     var accordionPadding: Int = 30
     var enableNormalizationOppositeOrientationForNestedContainers: Bool = true
     var persistentWorkspaces: OrderedSet<String> = []
