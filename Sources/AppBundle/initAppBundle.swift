@@ -41,6 +41,7 @@ var experimentalNativeTabs: Bool { unsafe _experimentalNativeTabs == true }
             layoutWorkspaces: false,
         )
         try await runLightSession(.startup, .forceRun) {
+            arrangeWindowsFoundAtStartup()
             // Restored workspaces keep the layout from the config instead of becoming an accordion for more than 3 windows
             if !config.restoreWorkspacesAfterRestart { smartLayoutAtStartup() }
             restoreFocusedWorkspaceAfterRestart()
